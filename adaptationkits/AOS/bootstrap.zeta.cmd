@@ -49,8 +49,12 @@ echo Getting VIRT_EFIESP Drive Letter...
 powershell -command "Get-Partition -Volume (Get-Volume -FileSystemLabel VIRT_EFIESP) | Set-Partition -NewDriveLetter Z"
 set VIRT_EFIESPDriveLetter=Z:
 
+echo Getting BSP Drive Letter...
+powershell -command "Get-Partition -Volume (Get-Volume -FileSystemLabel BSP) | Set-Partition -NewDriveLetter U"
+set BSPDriveLetter=U:
+
 echo Patching...
-call patch.zeta.cmd %EFIESPDriveLetter% %MainOSDriveLetter% %VIRT_EFIESPDriveLetter%
+call patch.zeta.cmd %EFIESPDriveLetter% %MainOSDriveLetter% %VIRT_EFIESPDriveLetter% %BSPDriveLetter%
 
 echo Unmounting VHDX...
 powershell -command "Dismount-DiskImage -ImagePath '%CD%\Output\Flash.vhdx'"
