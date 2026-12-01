@@ -23,7 +23,29 @@ reg load %BSP%\Windows\System32\config\SOFTWARE HKLM\RTS
 reg delete "HKLM\RTS\Microsoft\Windows\Heat\Devices\VID_045E&PID_0C01" /f
 reg unload HKLM\RTS
 
-copy ..\..\components\Devices\Epsilon\Setup\RS3Compat\ACPITABL.dat %MainOS%\Windows\System32\
+REM copy ..\..\components\Devices\Epsilon\Setup\RS3Compat\ACPITABL.dat %MainOS%\Windows\System32\
+
+REM New! DuctTape is now bundled in as a special limited time end of the year promo!
+copy .\DuctTape\OEMEP\ACPITABL.dat %MainOS%\Windows\System32\
+
+takeown /F %BSP%\Windows\System32\CatRoot\{F750E6C3-38EE-11D1-85E5-00C04FC295EE}\SDPDriver.cat
+takeown /F %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.cat
+takeown /F %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.inf
+takeown /F %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.sys
+takeown /F %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriverTi.sys
+
+icacls %BSP%\Windows\System32\CatRoot\{F750E6C3-38EE-11D1-85E5-00C04FC295EE}\SDPDriver.cat /grant Users:F
+icacls %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.cat /grant Users:F
+icacls %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.inf /grant Users:F
+icacls %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.sys /grant Users:F
+icacls %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriverTi.sys /grant Users:F
+
+copy /Y .\DuctTape\OEMEP\SDPDriver.cat %BSP%\Windows\System32\CatRoot\{F750E6C3-38EE-11D1-85E5-00C04FC295EE}\SDPDriver.cat
+copy /Y .\DuctTape\OEMEP\SDPDriver.cat %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.cat
+copy /Y .\DuctTape\OEMEP\SDPDriver.inf %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.inf
+copy /Y .\DuctTape\OEMEP\SDPDriver.sys %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriver.sys
+copy /Y .\DuctTape\OEMEP\SDPDriverTi.sys %BSP%\Windows\System32\DriverStore\FileRepository\sdpdriver.inf_arm64_b29d9f79624feb58\SDPDriverTi.sys
+
 
 REM I seriously do not have the courage at the moment to fix this god damned
 REM issue in the firmware so this will do til pigs will have wings
