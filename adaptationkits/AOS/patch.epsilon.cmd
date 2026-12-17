@@ -13,13 +13,13 @@ bcdedit /store %EFIESP%\efi\Microsoft\Boot\BCD /set {default} nointegritychecks 
 bcdedit /store %VIRT_EFIESP%\efi\Microsoft\Boot\BCD /set {default} testsigning on
 bcdedit /store %VIRT_EFIESP%\efi\Microsoft\Boot\BCD /set {default} nointegritychecks on
 
-reg load %MainOS%\Windows\System32\config\SOFTWARE HKLM\RTS
+reg load HKLM\RTS %MainOS%\Windows\System32\config\SOFTWARE
 reg add "HKLM\RTS\Microsoft\Windows\Heat\Devices\VID_045E&PID_0C01" /v SoftwareProcessor /t REG_SZ /d TouchPenProcessor0C01.dll /f
 reg unload HKLM\RTS
 
 copy %BSP%\Windows\System32\TouchPenProcessor0C01.dll %MainOS%\Windows\System32\
 
-reg load %BSP%\Windows\System32\config\SOFTWARE HKLM\RTS
+reg load HKLM\RTS %BSP%\Windows\System32\config\SOFTWARE
 reg delete "HKLM\RTS\Microsoft\Windows\Heat\Devices\VID_045E&PID_0C01" /f
 reg unload HKLM\RTS
 
